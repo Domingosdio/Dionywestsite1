@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>west /tech — Blog Oficial do Canal Dionywest Tech</title>
+  <meta name="description" content="Inovação tecnológica, inteligência artificial prática, reviews sinceros e downloads gratuitos e premium. O blog oficial do canal Dionywest Tech.">
+  <meta name="theme-color" content="#0B0D10">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E6392E'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='30' fill='%23ffffff'%3Ew/%3C/text%3E%3C/svg%3E">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="west /tech — Dionywest Tech">
+  <meta property="og:description" content="Tecnologia de ponta explicada sem rodeios. Artigos, tutoriais, canal YouTube e downloads gratuitos e premium.">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Announcement Banner (Editable in Admin Panel) -->
+  <div class="announcement-bar" id="announcementBar">
+    <span class="announcement-bar__tag" id="announcementTag">NOVO EPISÓDIO</span>
+    <span class="announcement-bar__text" id="announcementText">Montámos uma workstation de IA local que corre modelos avançados offline!</span>
+    <button class="announcement-bar__cta" id="announcementCta" data-nav="downloads">Baixar guia →</button>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand-logo" id="brandLogo" data-nav="home" aria-label="west /tech — Página Inicial">
+        <span class="brand-logo__mark" aria-hidden="true">w/</span>
+        <span id="headerSiteName">west<span class="brand-logo__slash">/</span>tech</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <button class="nav-link active" id="nav-home" data-nav="home">Início</button>
+        <button class="nav-link" id="nav-articles" data-nav="articles">Artigos</button>
+        <button class="nav-link" id="nav-downloads" data-nav="downloads">Downloads</button>
+        <button class="nav-link nav-link--premium" id="nav-premium" data-nav="premium">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+          Premium
+        </button>
+        <button class="nav-link" id="nav-channel" data-nav="channel">Dionywest Tech</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggleBtn" title="Alternar tema claro/escuro" aria-label="Alternar tema">
+          <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+
+        <button class="icon-btn bell-ringing" id="notifBellBtn" title="Notificações e novidades" aria-label="Abrir notificações">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="notif-dot has-count" id="notifBadgeCount">2</span>
+        </button>
+
+        <button class="admin-trigger" id="adminOpenBtn" aria-label="Área do Administrador">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span id="adminBtnLabel">Admin</span>
+        </button>
+
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav" id="mobileNav" aria-label="Menu mobile">
+    <button class="nav-link active" data-nav="home">Início</button>
+    <button class="nav-link" data-nav="articles">Artigos & Tutoriais</button>
+    <button class="nav-link" data-nav="downloads">Downloads Gratuitos</button>
+    <button class="nav-link nav-link--premium" data-nav="premium">Aba Premium & Loja</button>
+    <button class="nav-link" data-nav="channel">Canal Dionywest Tech</button>
+  </div>
+
+  <!-- Notification Center Dropdown -->
+  <aside class="notif-dropdown" id="notifDropdown" aria-label="Centro de Notificações">
+    <div class="notif-dropdown__head">
+      <strong style="font-family: var(--font-display); font-size: 0.96rem;">Novidades & Alertas</strong>
+      <button class="stat-pill-btn" id="markAllReadBtn">Marcar lidas</button>
+    </div>
+    <div class="notif-list" id="notifList"></div>
+    <div style="padding: 12px 14px; border-top: 1px solid var(--border-hairline); background: var(--bg-elevated);">
+      <button class="btn btn-primary btn-sm btn-full" id="enablePushFromDropdown">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span id="pushDropdownBtnText">Ativar alertas no navegador</span>
+      </button>
+    </div>
+  </aside>
+
+  <main>
+    <!-- ================================================================
+         VIEW 1: HOME (Editorial Overview)
+         ================================================================ -->
+    <section class="view-section active" id="view-home" aria-label="Página inicial">
+      <div class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="hero-kicker" id="heroKicker">EDIÇÃO 042 — DIONYWEST TECH</span>
+            <h1 class="hero-title" id="heroTitle">Tecnologia de ponta explicada sem rodeios.</h1>
+            <p class="hero-subtitle" id="heroSubtitle">Análises profundas, inteligência artificial prática, reviews sinceros e um cofre de downloads gratuitos e premium para criadores e programadores.</p>
+
+            <div class="hero-actions">
+              <button class="btn btn-primary" id="heroExploreBtn" data-nav="articles">
+                Explorar artigos
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+              <button class="btn btn-secondary" id="heroVaultBtn" data-nav="premium">
+                Ver Downloads & Premium
+              </button>
+              <button class="btn btn-secondary" id="heroNotifyBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                Ativar alertas
+              </button>
+            </div>
+
+            <div class="hero-stats">
+              <div>
+                <div class="hero-stat__value" data-count="148500" id="statSubs">0</div>
+                <div class="hero-stat__label">Inscritos Dionywest Tech</div>
+              </div>
+              <div>
+                <div class="hero-stat__value" data-count="312400" id="statReaders">0</div>
+                <div class="hero-stat__label">Leitores mensais</div>
+              </div>
+              <div>
+                <div class="hero-stat__value" data-count="76900" id="statDownloads">0</div>
+                <div class="hero-stat__label">Downloads realizados</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Featured Hero Article Card -->
+          <div class="hero-visual" id="heroFeaturedCard" role="button" tabindex="0" aria-label="Ler artigo em destaque"></div>
+        </div>
+      </div>
+
+      <!-- Kinetic Marquee Ticker -->
+      <div class="marquee-band" aria-hidden="true">
+        <div class="marquee-track" id="marqueeTrack"></div>
+      </div>
+
+      <!-- Latest Articles Preview -->
+      <div class="section-block">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <span class="section-kicker">PUBLICAÇÕES RECENTES</span>
+              <h2 class="section-title">Conhecimento que prende atenção</h2>
+              <p class="section-desc">Acesso 100% livre ao público — lê, favorita, copia código e baixa os ficheiros que acompanham cada vídeo.</p>
+            </div>
+            <button class="btn btn-secondary btn-sm" data-nav="articles">Ver todos →</button>
+          </div>
+
+          <div class="articles-grid" id="homeArticlesGrid"></div>
+        </div>
+      </div>
+
+      <!-- Notification Opt-in Banner -->
+      <div class="container reveal" style="margin-bottom: 24px;">
+        <div class="notify-strip">
+          <div>
+            <h2 class="notify-strip__title">Não percas nenhum lançamento do west /tech</h2>
+            <p class="notify-strip__desc">Ativa as notificações do navegador para seres o primeiro a saber quando sai artigo novo, ferramenta gratuita ou estreia no canal Dionywest Tech.</p>
+          </div>
+          <div class="notify-strip__actions">
+            <span class="notify-status-tag" id="notifyStatusBadge" style="display:none;">✓ Alertas ativos</span>
+            <button class="btn btn-primary" id="stripNotifyBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              Ativar Notificações
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Free & Premium Downloads Highlight on Home -->
+      <div class="section-block">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <span class="section-kicker">COFRE DIGITAL</span>
+              <h2 class="section-title">Downloads Gratuitos & Packs Premium</h2>
+              <p class="section-desc">Ferramentas prontas, templates, e-books e presets usados na produção do Dionywest Tech.</p>
+            </div>
+            <button class="btn btn-gold btn-sm" data-nav="premium">Abrir Cofre Completo →</button>
+          </div>
+
+          <div class="downloads-grid" id="homeDownloadsGrid"></div>
+        </div>
+      </div>
+
+      <!-- YouTube Channel Promo Spotlight -->
+      <div class="section-block" style="padding-top: 12px;">
+        <div class="container">
+          <div class="channel-hero reveal">
+            <div class="channel-hero__media" id="homeChannelPlayBtn" role="button" tabindex="0" aria-label="Assistir episódio em destaque">
+              <img src="assets/youtube-studio.jpg" alt="Estúdio de gravação do canal Dionywest Tech">
+              <span class="play-btn-overlay" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              </span>
+            </div>
+            <div class="channel-hero__content">
+              <span class="channel-handle" id="homeChannelHandle">@DionywestTech • YOUTUBE OFICIAL</span>
+              <h2 class="channel-hero__title">Vê a tecnologia ganhar vida no nosso canal do YouTube</h2>
+              <p style="color: var(--text-secondary); font-size: 0.96rem;">Cada vídeo do <strong>Dionywest Tech</strong> tem aqui no <strong>west /tech</strong> um artigo complementar, código pronto para copiar e recursos para download imediato.</p>
+              <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:6px;">
+                <a href="https://www.youtube.com/@DionywestTech" target="_blank" rel="noopener" class="btn btn-primary" id="homeSubscribeLink">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                  Subscrever no YouTube
+                </a>
+                <button class="btn btn-secondary" data-nav="channel">Explorar episódios</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         VIEW 2: ARTICLES (Full Blog Feed)
+         ================================================================ -->
+    <section class="view-section" id="view-articles" aria-label="Todos os artigos">
+      <div class="section-block">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">ARQUIVO EDITORIAL</span>
+              <h2 class="section-title">Artigos, Análises & Tutoriais</h2>
+              <p class="section-desc">Pesquisa em tempo real, filtra por categoria ou abre os teus favoritos guardados — sem precisar criar conta.</p>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <div class="tab-group" id="articleCategoryTabs"></div>
+            <div class="inline-search">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="articleSearchInput" placeholder="Pesquisar artigos... (Ctrl+K)" aria-label="Pesquisar artigos">
+            </div>
+          </div>
+
+          <div class="articles-grid" id="allArticlesGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         VIEW 3: DOWNLOADS (Free Resources Hub)
+         ================================================================ -->
+    <section class="view-section" id="view-downloads" aria-label="Downloads gratuitos">
+      <div class="section-block">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">ACESSO LIVRE</span>
+              <h2 class="section-title">Central de Downloads Gratuitos</h2>
+              <p class="section-desc">Baixa imediatamente guias, templates de código, wallpapers e checklists sem login nem complicações.</p>
+            </div>
+            <button class="btn btn-gold btn-sm" data-nav="premium">Ir para aba Premium →</button>
+          </div>
+
+          <div class="filter-bar">
+            <div class="tab-group" id="freeFilterTabs"></div>
+          </div>
+
+          <div class="downloads-grid" id="freeDownloadsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         VIEW 4: PREMIUM (Free + Paid Vault + Payment Methods)
+         ================================================================ -->
+    <section class="view-section" id="view-premium" aria-label="Aba Premium e Loja">
+      <div class="section-block">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker" style="color: var(--accent-gold);">COFRE PREMIUM</span>
+              <h2 class="section-title">Recursos Gratuitos & Packs Exclusivos</h2>
+              <p class="section-desc">Combina ficheiros gratuitos para começar e pacotes profissionais para acelerar os teus projectos. Escolhe a tua moeda e o método de pagamento mais cómodo.</p>
+            </div>
+            <div class="currency-switch" role="group" aria-label="Escolher moeda">
+              <button class="currency-btn active" data-currency="AOA">AOA</button>
+              <button class="currency-btn" data-currency="USD">USD</button>
+              <button class="currency-btn" data-currency="BRL">BRL</button>
+            </div>
+          </div>
+
+          <div class="vault-header-bar">
+            <div class="tab-group" id="premiumFilterTabs">
+              <button class="tab-btn active" data-pfilter="all">Todos</button>
+              <button class="tab-btn" data-pfilter="free">Gratuitos</button>
+              <button class="tab-btn" data-pfilter="premium">Pagos / Premium</button>
+              <button class="tab-btn" data-pfilter="owned">Meus Desbloqueados</button>
+            </div>
+          </div>
+
+          <div class="downloads-grid" id="premiumVaultGrid"></div>
+
+          <div class="payments-strip">
+            <span class="payments-strip__label">Formas de pagamento suportadas no checkout:</span>
+            <div class="payment-chips">
+              <span class="payment-chip">Multicaixa Express</span>
+              <span class="payment-chip">Visa / Mastercard</span>
+              <span class="payment-chip">PayPal</span>
+              <span class="payment-chip">Pix</span>
+              <span class="payment-chip">Apple Pay</span>
+              <span class="payment-chip">Google Pay</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         VIEW 5: YOUTUBE CHANNEL HUB (Dionywest Tech)
+         ================================================================ -->
+    <section class="view-section" id="view-channel" aria-label="Canal Dionywest Tech">
+      <div class="section-block">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">YOUTUBE OFICIAL</span>
+              <h2 class="section-title">Canal Dionywest Tech</h2>
+              <p class="section-desc">Episódios recentes, bastidores do estúdio e calendário das próximas estreias com lembrete automático.</p>
+            </div>
+            <a href="https://www.youtube.com/@DionywestTech" target="_blank" rel="noopener" class="btn btn-primary btn-sm" id="channelHeaderLink">Abrir no YouTube ↗</a>
+          </div>
+
+          <div class="videos-grid" id="channelVideosGrid"></div>
+
+          <div style="margin-top: 48px;">
+            <span class="section-kicker">AGENDA DE LANÇAMENTOS</span>
+            <h3 class="section-title" style="font-size: 1.55rem; margin-bottom: 12px;">Próximas estreias no canal</h3>
+            <div class="schedule-list" id="channelScheduleList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="#inicio" class="brand-logo" data-nav="home" style="margin-bottom: 12px;">
+            <span class="brand-logo__mark" aria-hidden="true">w/</span>
+            <span>west<span class="brand-logo__slash">/</span>tech</span>
+          </a>
+          <p style="font-size: 0.88rem; color: var(--text-secondary); max-width: 300px; line-height: 1.6;">O blog e cofre digital oficial do canal <strong>Dionywest Tech</strong>. Inovação, código, hardware e recursos para criadores.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explorar</h4>
+          <ul class="footer-links">
+            <li><button data-nav="home">Início</button></li>
+            <li><button data-nav="articles">Artigos & Tutoriais</button></li>
+            <li><button data-nav="downloads">Downloads Gratuitos</button></li>
+            <li><button data-nav="premium">Aba Premium</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Canal & Comunidade</h4>
+          <ul class="footer-links">
+            <li><a href="https://www.youtube.com/@DionywestTech" target="_blank" rel="noopener" id="footerChannelLink">YouTube Dionywest Tech</a></li>
+            <li><button data-nav="channel">Agenda de Estreias</button></li>
+            <li><button id="footerNotifyTrigger">Ativar Notificações</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Administração</h4>
+          <ul class="footer-links">
+            <li><button id="footerAdminBtn">Login do Administrador</button></li>
+            <li><button id="footerResetHint">Dados guardados localmente no browser</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 west /tech • Dionywest Tech. Todos os direitos reservados.</span>
+        <span style="font-family: var(--font-mono); font-size: 0.74rem;">Feito para alta velocidade e conhecimento livre</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =================================================================
+       MODAL: Article Reader
+       ================================================================= -->
+  <div class="modal-backdrop" id="articleModal" role="dialog" aria-modal="true" aria-labelledby="articleModalHeading">
+    <div class="modal-dialog modal-dialog--wide">
+      <div class="modal-header">
+        <span class="modal-title" id="articleModalHeading">Leitura editorial</span>
+        <button class="close-btn" data-close="articleModal" aria-label="Fechar artigo">✕</button>
+      </div>
+      <div class="modal-body" id="articleModalBody"></div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       MODAL: Video Preview
+       ================================================================= -->
+  <div class="modal-backdrop" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <span class="modal-title" id="videoModalTitle">Dionywest Tech — Episódio</span>
+        <button class="close-btn" data-close="videoModal" aria-label="Fechar vídeo">✕</button>
+      </div>
+      <div class="modal-body" id="videoModalBody"></div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       MODAL: Download Progress / Instant File Delivery
+       ================================================================= -->
+  <div class="modal-backdrop" id="downloadModal" role="dialog" aria-modal="true" aria-labelledby="downloadModalTitle">
+    <div class="modal-dialog modal-dialog--narrow">
+      <div class="modal-header">
+        <span class="modal-title" id="downloadModalTitle">A preparar ficheiro</span>
+        <button class="close-btn" data-close="downloadModal" aria-label="Fechar download">✕</button>
+      </div>
+      <div class="modal-body" id="downloadModalBody"></div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       MODAL: Checkout (Common Payment Methods)
+       ================================================================= -->
+  <div class="modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <span class="modal-title" id="checkoutModalTitle">Finalizar acesso Premium</span>
+        <button class="close-btn" data-close="checkoutModal" aria-label="Fechar checkout">✕</button>
+      </div>
+      <div class="modal-body" id="checkoutModalBody"></div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       MODAL: Admin Login
+       ================================================================= -->
+  <div class="modal-backdrop" id="adminLoginModal" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle">
+    <div class="modal-dialog modal-dialog--narrow">
+      <div class="modal-header">
+        <span class="modal-title" id="adminLoginTitle">Login do Administrador</span>
+        <button class="close-btn" data-close="adminLoginModal" aria-label="Fechar login">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="demo-hint">
+          <strong>Credenciais de demonstração:</strong><br>
+          Email: <code>admin@westtech.ao</code><br>
+          Senha: <code>dionywest2026</code>
+        </div>
+        <form id="adminLoginForm">
+          <div class="form-field">
+            <label class="form-label" for="adminEmailInput">Email do administrador</label>
+            <input class="form-input" type="email" id="adminEmailInput" required value="admin@westtech.ao" autocomplete="username">
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="adminPasswordInput">Palavra-passe</label>
+            <input class="form-input" type="password" id="adminPasswordInput" required placeholder="••••••••" autocomplete="current-password">
+          </div>
+          <p id="adminLoginError" style="color: var(--accent-signal); font-size: 0.84rem; margin-bottom: 12px; display: none;"></p>
+          <button type="submit" class="btn btn-primary btn-full">Entrar no Painel west /tech</button>
+        </form>
+        <p class="demo-note">Nota de segurança: este login funciona localmente para demonstração e gestão imediata do site no teu navegador. Para publicação online, liga a autenticação a um backend real (ex.: Supabase ou Firebase Auth).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       MODAL: Admin CMS Studio (Full Edit & Publish Control)
+       ================================================================= -->
+  <div class="modal-backdrop" id="adminCmsModal" role="dialog" aria-modal="true" aria-labelledby="adminCmsTitle">
+    <div class="modal-dialog modal-dialog--wide">
+      <div class="modal-header">
+        <div>
+          <span class="modal-title" id="adminCmsTitle">Painel Admin — west /tech</span>
+          <span style="display:block; font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent-teal-bright);">Sessão ativa • Alterações refletidas ao vivo</span>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button class="btn btn-secondary btn-sm" id="adminLogoutBtn">Terminar sessão</button>
+          <button class="close-btn" data-close="adminCmsModal" aria-label="Fechar painel admin">✕</button>
+        </div>
+      </div>
+      <div class="modal-body" id="adminCmsBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/backend.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
