@@ -1763,7 +1763,94 @@ document.querySelectorAll('.tab-btn').forEach(button => {
     
     button.classList.add('active');
     const target = button.getAttribute('data-target');
-    document.getElementById(target).classList.add('active');
+    document.addEventListener('DOMContentLoaded', () => {
+  const showQuickToast = (msg) => {
+    const container = document.getElementById('toastContainer');
+    if (!container) return;
+    const toast = document.createElement('div');
+    toast.className = 'toast show';
+    toast.textContent = msg;
+    container.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+
+  };
+
+  // Menu móvel
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  const mobileNav = document.getElementById('mobileNav');
+  if (mobileMenuBtn && mobileNav) {
+    mobileMenuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      mobileNav.classList.toggle('open');
+    });
+  }
+
+  // Tema
+  const themeToggleBtn = document.getElementById('themeToggleBtn');
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+      const html = document.documentElement;
+      const current = html.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('wt_theme', next);
+      showQuickToast(next === 'light' ? 'Tema claro ativado' : 'Tema escuro ativado');
+    });
+    const saved = localStorage.getItem('wt_theme');
+    
+    if (saved) document.documentElement.setAttribute('data-theme', saved);
+  }
+
+  // Notificações
+  const notifBellBtn = document.getElementById('notifBellBtn');
+  const notifDropdown = document.getElementById('notifDropdown');
+  if (notifBellBtn && notifDropdown) {
+    notifBellBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      notifDropdown.classList.toggle('open');
+    });
+  }
+
+  // Admin
+  const adminOpenBtn = document.getElementById('adminOpenBtn');
+
+  const adminLoginModal = document.getElementById('adminLoginModal');
+  if (adminOpenBtn && adminLoginModal) {
+    adminOpenBtn.addEventListener('click', () => {
+      adminLoginModal.classList.add('open');
+      adminLoginModal.setAttribute('aria-hidden', 'false');
+    });
+  }
+
+  // Fechar modais
+  document.querySelectorAll('[data-close]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('data-close');
+      const modal = document.getElementById(targetId);
+      if (modal) {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+      }
+    });
+  });
+
+  // Fechar menus ao clicar fora
+  document.addEventListener('click', () => {
+    if (notifDropdown) notifDropdown.classList.remove('open');
+  });
+
+  // Alertas
+  document.querySelectorAll('button').forEach((btn) => {
+    if (btn.textContent.trim().toLowerCase().includes('ativar alertas')) {
+      btn.addEventListener('click', () => {
+        btn.textContent = 'Alertas ativados';
+        btn.disabled = true;
+        showQuickToast('Notificações ativadas com sucesso!');
+      });
+    }
+  });
+});
+
   });
 });
 })();
